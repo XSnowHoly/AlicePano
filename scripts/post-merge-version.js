@@ -56,7 +56,11 @@ function main() {
   const commits = getCommitSubjects(`${origHead}..${head}`), releaseType = detectReleaseType(branchName, headMessage, commits);
   if (!releaseType) return console.log(`本次合并分支 "${branchName || "未知分支"}" 不在自动升级规则内，跳过。`);
   const oldVersion = JSON.parse(fs.readFileSync(packageJsonPath, "utf8")).version;
-  execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", ["version", releaseType, "--no-git-tag-version"], { cwd: projectRoot, stdio: "inherit" });
+  if (process.platform === "win32") {
+    execFileSync("cmd.exe", ["/d", "/s", "/c", `npm.cmd version ${releaseType} --no-git-tag-version`], { cwd: projectRoot, stdio: "inherit" });
+  } else {
+    execFileSync("npm", ["version", releaseType, "--no-git-tag-version"], { cwd: projectRoot, stdio: "inherit" });
+  }
   const newVersion = JSON.parse(fs.readFileSync(packageJsonPath, "utf8")).version;
   updateChangelog(oldVersion, newVersion, releaseType, branchName, commits);
   console.log(`已自动升级版本：${oldVersion} -> ${newVersion}`);
