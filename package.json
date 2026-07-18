@@ -1,0 +1,18 @@
+{
+  "name": "alice-panorama-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite",
+    "dev:electron": "wait-on tcp:5173 && electron .",
+    "test": "node --test tests/**/*.test.mjs",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder --config electron-builder.config.js",
+    "dist:cn": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$env:ELECTRON_MIRROR='https://npmmirror.com/mirrors/electron/'; $env:ELECTRON_BUILDER_BINARIES_MIRROR='https://npmmirror.com/mirrors/electron-builder-binaries/'; npm run dist\""
+  },
+  "dependencies": { "archiver": "^7.0.1", "element-plus": "^2.13.7", "three": "^0.184.0", "vue": "^3.5.13" },
+  "devDependencies": { "@vitejs/plugin-vue": "^5.2.1", "concurrently": "^9.1.2", "electron": "^36.0.0", "electron-builder": "^24.13.3", "less": "^4.6.4", "vite": "^6.3.3", "wait-on": "^8.0.3" }
+}

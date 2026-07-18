@@ -1,0 +1,1 @@
+export default { appId: "com.alice.panorama-tool", productName: "爱丽丝全景图工具", directories: { buildResources: "build" }, files: ["dist/**/*", "electron/**/*", "package.json"], win: { target: "nsis" }, nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true } };
