@@ -16,4 +16,11 @@ ipcMain.handle("panorama:image-path-to-url", async (_event, filePath) => { const
 ipcMain.handle("panorama:save-image", async (event, { dataUrl, suggestedName = "panorama.png" } = {}) => { const result = await dialog.showSaveDialog(BrowserWindow.fromWebContents(event.sender), { defaultPath: path.join(app.getPath("downloads"), suggestedName), filters: [{ name: "PNG", extensions: ["png"] }] }); if (result.canceled) return { canceled: true }; await fs.writeFile(result.filePath, toBuffer(dataUrl)); return { success: true, filePath: result.filePath }; });
 ipcMain.handle("panorama:save-zip", async (event, { suggestedName, items = [] } = {}) => { const result = await dialog.showSaveDialog(BrowserWindow.fromWebContents(event.sender), { defaultPath: path.join(app.getPath("downloads"), suggestedName || "panorama.zip"), filters: [{ name: "ZIP", extensions: ["zip"] }] }); if (result.canceled) return { canceled: true }; await new Promise((resolve, reject) => { const archive = archiver("zip", { zlib: { level: 9 } }); const output = createWriteStream(result.filePath); output.on("close", resolve); archive.on("error", reject); archive.pipe(output); items.forEach((item) => archive.append(toBuffer(item.dataUrl), { name: path.basename(item.name) })); archive.finalize(); }); return { success: true, filePath: result.filePath }; });
 ipcMain.handle("panorama:reveal-file", (_event, filePath) => shell.showItemInFolder(filePath));
+ipcMain.handle("panorama:open-external", (_event, url) => {
+  const normalized = String(url || "").trim();
+  let parsed;
+  try { parsed = new URL(normalized); } catch { throw new Error("产品链接无效。"); }
+  if (parsed.protocol !== "https:" || parsed.hostname !== "my.feishu.cn") throw new Error("仅允许打开官方产品链接。");
+  return shell.openExternal(normalized);
+});
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });

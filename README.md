@@ -2,6 +2,12 @@
 
 本地离线 360° 全景预览、截图与宫格导出桌面工具。
 
+## 关于爱丽丝 AI 工具箱
+
+本全景图工具是「爱丽丝 AI 工具箱」中的一项实用功能，个人用户可免费使用。如果你觉得它好用，欢迎了解功能更完整的「爱丽丝 AI 工具箱」：
+
+[了解爱丽丝 AI 工具箱 →](https://my.feishu.cn/wiki/ZDorwp1MBim5y6kKt3vcl1jdnSe?from=from_copylink)
+
 ## 功能
 
 - 打开或拖放 JPG、PNG、WEBP 全景图片。

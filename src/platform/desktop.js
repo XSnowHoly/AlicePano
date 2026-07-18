@@ -5,5 +5,5 @@ const api = () => {
 export const desktop = {
   selectImage: () => api().selectImage(), imagePathToUrl: (path) => api().imagePathToUrl(path),
   saveImage: (payload) => api().saveImage(payload), saveZip: (payload) => api().saveZip(payload),
-  revealFile: (path) => api().revealFile(path), droppedPaths: (files) => api().getDroppedFilePaths(files)
+  revealFile: (path) => api().revealFile(path), openExternal: (url) => api().openExternal(url), droppedPaths: (files) => api().getDroppedFilePaths(files)
 };
