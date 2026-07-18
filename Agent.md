@@ -54,6 +54,17 @@ npm run release:cn # 使用国内镜像构建并发布 GitHub Release
 
 首次克隆后运行 `npm run setup-hooks`（`npm install` 也会通过 `prepare` 自动执行），注册仓库内 `.githooks`。合并到 `main`、`master` 或 `release` 时，`post-merge` 会根据被合并分支自动升级版本并更新 `CHANGELOG.md`：`feat/*` 为 minor，`fix/*` 为 patch，`breaking/*` 或 BREAKING 标记为 major。脚本只修改版本文件和更新日志，不自动创建提交或标签。
 
+## 分支命名规范
+
+分支名称必须使用功能类型前缀，以便 `post-merge` 自动判断版本升级级别：
+
+- `feature/<描述>` 或 `feat/<描述>`：新功能，合并到主分支后升级 minor 版本。
+- `fix/<描述>`、`bugfix/<描述>` 或 `hotfix/<描述>`：问题修复，合并后升级 patch 版本。
+- `breaking/<描述>` 或 `major/<描述>`：不兼容变更，合并后升级 major 版本。
+- `main`、`master`、`release`：允许触发合并后的自动版本升级。
+
+示例：`feature/add-product-description`。不要使用无法被 hook 识别的通用前缀，例如 `codex/`、`dev/` 或 `work/`。
+
 发布目标为 `XSnowHoly/AlicePano`。发布前应先更新 `package.json` 版本号、运行测试和构建，再创建对应 `vX.Y.Z` 标签。未经用户明确要求，不得执行发布、推送或创建标签。
 
 ## 开发规范
